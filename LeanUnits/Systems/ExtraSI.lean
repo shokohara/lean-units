@@ -1,1 +1,3 @@
-import LeanUnits.Systems.ExtraSI.Quantities
+module
+
+public import LeanUnits.Systems.ExtraSI.Quantities

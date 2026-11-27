@@ -1,8 +1,14 @@
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Framework.Units.Lemmas
-import Mathlib.Tactic
-import Lean
+module
+
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Framework.Units.Lemmas
+public import Mathlib.Tactic
+public import Lean
+
+/-! Tactics for simplifying dimensions and proving equalities and equivalences of units. -/
+
+@[expose] public section
 
 open Lean Meta Elab Tactic
 

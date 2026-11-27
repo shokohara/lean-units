@@ -1,6 +1,12 @@
-import LeanUnits.Framework.SimpSets
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.Units.Basic
+module
+
+public import LeanUnits.Framework.SimpSets
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.Units.Basic
+
+/-! Commands for defining base and derived dimensions and units. -/
+
+@[expose] public section
 
 namespace Units
 
@@ -29,7 +35,7 @@ macro "def_derived_dimension" name:ident ":=" dim:term : command => do
 end dimension
 
 section unit
-open Unit
+open Units.Unit
 
 /--
 Define a base unit.

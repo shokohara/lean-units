@@ -1,13 +1,19 @@
-import Mathlib.Data.DFinsupp.Defs
-import Mathlib.Data.DFinsupp.Module
-import Mathlib.Data.DFinsupp.Notation
-import Mathlib.Data.DFinsupp.BigOperators
-import Batteries.Data.Float.Rat
-import Mathlib.Data.Rat.Init
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Algebra.Group.TransferInstance
-import LeanUnits.Framework.Dimensions.PrimeScale
-import LeanUnits.Framework.Utils.Format
+module
+
+public import Mathlib.Data.DFinsupp.Defs
+public import Mathlib.Data.DFinsupp.Module
+public import Mathlib.Data.DFinsupp.Notation
+public import Mathlib.Data.DFinsupp.BigOperators
+public import Batteries.Data.Float.Rat
+public import Mathlib.Data.Rat.Init
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Algebra.Group.TransferInstance
+public import LeanUnits.Framework.Dimensions.PrimeScale
+public import LeanUnits.Framework.Utils.Format
+
+/-! Dimensions as finite sums of base dimensions with rational exponents. -/
+
+@[expose] public section
 
 namespace Units
 

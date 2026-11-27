@@ -1,6 +1,12 @@
-import LeanUnits.Framework.Quantities.Basic
-import LeanUnits.Systems.Utils
-import LeanUnits.Systems.Imperial.Units
+module
+
+public import LeanUnits.Framework.Quantities.Basic
+public import LeanUnits.Systems.Utils
+public import LeanUnits.Systems.Imperial.Units
+
+/-! Quantity symbols for imperial units. -/
+
+@[expose] public section
 
 namespace Units
 

@@ -1,13 +1,19 @@
-import Batteries.Data.List.Basic
-import Mathlib.Data.List.Induction
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Data.Nat.Nth
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import LeanUnits.Framework.Utils.Nat
-import LeanUnits.Framework.Dimensions.Prime
+module
+
+public import Batteries.Data.List.Basic
+public import Mathlib.Data.List.Induction
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import LeanUnits.Framework.Utils.Nat
+public import LeanUnits.Framework.Dimensions.Prime
+
+/-! Encoding base dimension names as primes and dimensions as products of prime powers. -/
+
+@[expose] public section
 
 namespace Units.Dimension.PrimeScale
 /--
@@ -266,13 +272,9 @@ theorem prime_pow_inj_int (s1 s2 : String) {z1 z2 : ℤ} (h1 : z1 ≠ 0) (h2 : z
           have : (((Int.negSucc n2): ℚ) : ℝ) = - (n2 + 1 : ℝ) := by norm_cast
           rw [prime_pow, this, Real.rpow_neg (le_of_lt hp2R)]
           -- show the positive power is > 1, hence its inverse is < 1
-          have pow_pos : 0 < (prime_from_str s2 : ℝ) ^ (n2 + 1 : ℝ) := by positivity
           have pow_gt_one : 1 < (prime_from_str s2 : ℝ) ^ (n2 + 1 : ℝ) :=
             Real.one_lt_rpow hp2_gt1 (by norm_cast; exact Nat.zero_lt_succ n2)
-          -- multiply 1 < x by x⁻¹ > 0 to get x⁻¹ < 1
-          have h := mul_lt_mul_of_pos_left pow_gt_one (inv_pos_of_pos pow_pos)
-          simp [mul_comm, mul_inv_cancel₀ (ne_of_gt pow_pos)] at h
-          exact h
+          exact inv_lt_one_of_one_lt₀ pow_gt_one
         have : (1 : ℝ) < 1 := left_gt1.trans (hEq.trans_lt right_lt1)
         exact lt_irrefl (1 : ℝ) this
     | negSucc n1 =>
@@ -291,14 +293,9 @@ theorem prime_pow_inj_int (s1 s2 : String) {z1 z2 : ℤ} (h1 : z1 ≠ 0) (h2 : z
           have : (((Int.negSucc n1): ℚ) : ℝ) = - (n1 + 1 : ℝ) := by norm_cast
           rw [prime_pow, this, Real.rpow_neg (le_of_lt hp1R)]
           -- show the positive power is > 1, hence its inverse is < 1
-          have pow_pos : 0 < (prime_from_str s1 : ℝ) ^ (n1 + 1 : ℝ) :=
-            Real.rpow_pos_of_pos hp1R (n1 + 1 : ℝ)
           have pow_gt_one : 1 < (prime_from_str s1 : ℝ) ^ (n1 + 1 : ℝ) :=
             Real.one_lt_rpow hp1_gt1 (by norm_cast; exact Nat.zero_lt_succ n1)
-          -- multiply 1 < x by x⁻¹ > 0 to get x⁻¹ < 1
-          have h := mul_lt_mul_of_pos_left pow_gt_one (inv_pos_of_pos pow_pos)
-          simp [mul_comm, mul_inv_cancel₀ (ne_of_gt pow_pos)] at h
-          exact h
+          exact inv_lt_one_of_one_lt₀ pow_gt_one
         -- right side has positive exponent (and base > 1), hence > 1
         have hp2_gt1 : 1 < (prime_from_str s2 : ℝ) := by
           have : (1 : ℕ) < prime_from_str s2 := Nat.Prime.one_lt (prime_from_str_prime s2)
@@ -355,7 +352,6 @@ theorem prime_pow_inj (s1 s2 : String) {q1 q2 : ℚ} (h1 : q1 ≠ 0) (h2 : q2 �
     set m := d1 * d2 with hm
     have hm_pos : 0 < m := by positivity
     have hm_ne_zeroQ : ((m : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm_pos)
-
     -- Raise both sides to the natural power m
     have hPow := congrArg (fun x : ℝ => x ^ m) hEq
     -- (x^a)^m = x^(a*m)
@@ -364,7 +360,6 @@ theorem prime_pow_inj (s1 s2 : String) {q1 q2 : ℚ} (h1 : q1 ≠ 0) (h2 : q2 �
     -- Write the integer exponents explicitly
     set z1 : ℤ := q1.num * d2 with hz1
     set z2 : ℤ := q2.num * d1 with hz2
-
     -- Show q1 * m = z1 and q2 * m = z2 as rationals
     have hq1m_int : (q1 * (m : ℚ)) = (z1 : ℚ) := by
       -- q1 = q1.num / q1.den and m = d1*k1
@@ -385,7 +380,6 @@ theorem prime_pow_inj (s1 s2 : String) {q1 q2 : ℚ} (h1 : q1 ≠ 0) (h2 : q2 �
               simp [hden_cancel]
         _ = (q1.num : ℚ) * d2 := by simp
         _ = (z1 : ℚ) := by simp [hz1, Int.cast_mul]
-
     have hq2m_int : (q2 * (m : ℚ)) = (z2 : ℚ) := by
       have hm : (m : ℚ) = (d2 * d1 : ℕ) := by rw [mul_comm, hm]
       have hnumden : ((q2.num : ℚ) / q2.den) = q2 := by
@@ -403,11 +397,9 @@ theorem prime_pow_inj (s1 s2 : String) {q1 q2 : ℚ} (h1 : q1 ≠ 0) (h2 : q2 �
               simp [hden_cancel]
         _ = (q2.num : ℚ) * d1 := by simp
         _ = (z2 : ℚ) := by simp [hz2, Int.cast_mul]
-
     -- Replace the rational exponents by the integer ones
     have hInt : prime_pow s1 z1 = prime_pow s2 z2 := by
       simpa [hq1m_int, hq2m_int] using hMul
-
     -- q1*m ≠ 0 and q2*m ≠ 0 ⇒ z1 ≠ 0 and z2 ≠ 0
     have hz1_ne : z1 ≠ 0 := by
       have : (q1 * (m : ℚ)) ≠ 0 := mul_ne_zero h1 hm_ne_zeroQ

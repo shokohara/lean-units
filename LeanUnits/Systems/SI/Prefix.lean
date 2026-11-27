@@ -1,8 +1,14 @@
-import Lean.Elab.Command
-import LeanUnits.Framework.Quantities.Basic
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Framework.Conversions.Basic
-import LeanUnits.Framework.Dimensions.Basic
+module
+
+public import Lean.Elab.Command
+public import LeanUnits.Framework.Quantities.Basic
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Framework.Conversions.Basic
+public import LeanUnits.Framework.Dimensions.Basic
+
+/-! SI prefix factors and commands that generate prefixed quantity symbols. -/
+
+@[expose] public section
 
 namespace Units
 

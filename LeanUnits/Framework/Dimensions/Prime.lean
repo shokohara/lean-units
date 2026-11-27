@@ -1,15 +1,22 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Data.Nat.Nth
-import Mathlib.NumberTheory.PrimeCounting
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.BigOperators.Associated
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.NumberTheory.PrimeCounting
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.BigOperators.Associated
+
+/-! Uniqueness of products of distinct primes with integer or rational exponents. -/
+
+@[expose] public section
 
 theorem base_dvd_prod_exp
-  {ι} [DecidableEq ι] {S : Finset ι} {sp} {f_base : ι → ℕ} {f_exp : ι → ℕ}
+  {ι} {S : Finset ι} {sp} {f_base : ι → ℕ} {f_exp : ι → ℕ}
   (sp_in_S : sp ∈ S) (h_exp_pos : 0 < f_exp sp) :
   f_base sp ∣ ∏ s ∈ S, (f_base s) ^ (f_exp s) := by
+  classical
   set prime_pow := fun s => (f_base s) ^ (f_exp s)
   -- The factor for sp appears in the product, hence its power divides the product.
   have h_factor_div :
@@ -21,10 +28,11 @@ theorem base_dvd_prod_exp
   exact dvd_trans h_base_div_factor h_factor_div
 
 theorem z_prod_prime_pow_eq_one_iff
-  {ι} [DecidableEq ι] {S : Finset ι} (f_prime : ι → ℕ) (f_exp : ι → ℤ)
+  {ι} {S : Finset ι} (f_prime : ι → ℕ) (f_exp : ι → ℤ)
     (h_primes : ∀ s ∈ S, Nat.Prime (f_prime s))
     (h_f_prime_inj : Function.Injective f_prime) :
     ((∏ s ∈ S, (f_prime s : ℝ) ^ (f_exp s)) = 1) ↔ (∀ p ∈ S, f_exp p = 0) := by
+  classical
   constructor
   · intro h_prod s hs
     let S_pos := S.filter (0 ≤ f_exp ·)
@@ -38,7 +46,6 @@ theorem z_prod_prime_pow_eq_one_iff
     let N_neg := ∏ s ∈ S_neg, (f_prime s: ℝ) ^ (- f_exp s)
     let N_neg' := ∏ s ∈ S_neg, (f_prime s) ^ (- f_exp s).toNat
     set prime_pow := fun s => (f_prime s : ℝ) ^ (f_exp s)
-
     have h_pos_cast : N_pos = N_pos' := by
       -- pointwise nonnegativity for exponents of elements in S_pos
       have h_nonneg : ∀ s ∈ S_pos, 0 ≤ f_exp s := by
@@ -71,7 +78,6 @@ theorem z_prod_prime_pow_eq_one_iff
             = ((∏ s ∈ S_pos, (f_prime s) ^ (f_exp s).toNat : ℕ) : ℝ) := by
           norm_cast
       exact h1.trans h2
-
     have h_neg_cast : N_neg = N_neg' := by
       -- pointwise positivity for exponents of elements in S_neg
       have h_pos : ∀ s ∈ S_neg, 0 < - f_exp s := by
@@ -104,14 +110,12 @@ theorem z_prod_prime_pow_eq_one_iff
             = ((∏ s ∈ S_neg, (f_prime s) ^ (- f_exp s).toNat : ℕ) : ℝ) := by
           norm_cast
       exact h1.trans h2
-
     have h_dis : Disjoint S_pos S_neg := by
       refine Finset.disjoint_left.mpr ?_
       intro a ha_pos ha_neg
       obtain ⟨_, ha_nonneg⟩ := Finset.mem_filter.mp ha_pos
       obtain ⟨_, ha_neg_lt⟩ := Finset.mem_filter.mp ha_neg
       exact (not_lt_of_ge ha_nonneg) ha_neg_lt
-
     have h_N_div : N = N_pos/ N_neg := by
       have h_prod_split : N = (∏ s ∈ S_pos, prime_pow s) * ∏ s ∈ S_neg, prime_pow s := by
         rw [← Finset.prod_union h_dis, ←h_S_union]
@@ -141,7 +145,6 @@ theorem z_prod_prime_pow_eq_one_iff
       have : N = N_pos / N_neg := by
         simpa [N_pos, N_neg, h_prod_neg, div_eq_mul_inv] using h_prod_split
       exact this
-
     have n_neg_ne_zero: N_neg ≠ 0 := by
       apply Finset.prod_ne_zero_iff.mpr
       intro s hs_neg
@@ -153,16 +156,13 @@ theorem z_prod_prime_pow_eq_one_iff
         (f_prime s : ℝ) ^ (- f_exp s) ≠ 0 := by
         simpa using zpow_ne_zero (- f_exp s) h_base_ne_zero
       exact h_pow_ne_zero
-
     have h_eq : N_pos = N_neg := by
       have h_one : N_pos / N_neg = 1 := by rw [←h_N_div]; exact h_prod
       apply congr_arg (·* N_neg) at h_one
       field_simp at h_one
       exact h_one
-
     have h_eq' : N_pos' = N_neg' := by
       simpa [h_pos_cast, h_neg_cast] using h_eq
-
     rcases lt_trichotomy (f_exp s) 0 with h_neg | h_zero | h_pos
     · -- Case: f_exp s < 0
       have h_s_in_neg : s ∈ S_neg := by
@@ -273,10 +273,11 @@ theorem z_prod_prime_pow_eq_one_iff
     rw [h_all s hs,h_pow, Real.rpow_zero]
 
 theorem q_prod_prime_pow_eq_one_iff
-  {ι} [DecidableEq ι] {S : Finset ι} {f_prime : ι → ℕ} (f_exp : ι → ℚ)
+  {ι} {S : Finset ι} {f_prime : ι → ℕ} (f_exp : ι → ℚ)
     (h_primes : ∀ s ∈ S, Nat.Prime (f_prime s))
     (h_f_prime_inj : Function.Injective f_prime) :
     ((∏ s ∈ S, (f_prime s : ℝ) ^ (f_exp s: ℝ)) = 1) ↔ (∀ p ∈ S, f_exp p = 0) := by
+  classical
   constructor
   · intro h_prod s hs
     set prime_pow := fun s => (f_prime s : ℝ) ^ (f_exp s: ℝ)

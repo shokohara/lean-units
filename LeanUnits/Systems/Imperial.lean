@@ -1,1 +1,3 @@
-import LeanUnits.Systems.Imperial.Quantities
+module
+
+public import LeanUnits.Systems.Imperial.Quantities

@@ -1,6 +1,12 @@
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Systems.Dimensions
-import LeanUnits.Systems.SI.Units
+module
+
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Systems.Dimensions
+public import LeanUnits.Systems.SI.Units
+
+/-! Non-SI units defined from SI units and their conversion factors. -/
+
+@[expose] public section
 
 -- non SI units, but used a lot
 namespace Units.Unit

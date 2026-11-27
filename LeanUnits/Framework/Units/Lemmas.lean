@@ -1,5 +1,11 @@
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Framework.SimpSets
+module
+
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Framework.SimpSets
+
+/-! Lemmas for simplifying products, quotients, and powers of units. -/
+
+@[expose] public section
 
 namespace Units.Unit
 

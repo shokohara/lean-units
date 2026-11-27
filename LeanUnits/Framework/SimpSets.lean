@@ -1,5 +1,8 @@
+module
 
-import Lean.Meta.Tactic.Simp.Attr
+public meta import Lean.Meta.Tactic.Simp.Attr
+
+public meta section
 
 namespace Units
 

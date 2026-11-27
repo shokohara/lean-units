@@ -1,5 +1,11 @@
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Systems.Macros
+module
+
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Systems.Macros
+
+/-! Base and derived physical dimensions used by the measurement systems. -/
+
+@[expose] public section
 
 namespace Units.Dimension
 

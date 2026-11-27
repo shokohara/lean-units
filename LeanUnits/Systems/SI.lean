@@ -1,1 +1,3 @@
-import LeanUnits.Systems.SI.Quantities
+module
+
+public import LeanUnits.Systems.SI.Quantities

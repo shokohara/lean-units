@@ -1,22 +1,28 @@
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Systems.Dimensions
-import LeanUnits.Systems.SI.SI
-import LeanUnits.Systems.SI.Units
-import LeanUnits.Systems.SI.Prefix
-import LeanUnits.Systems.Utils
+module
+
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Systems.Dimensions
+public import LeanUnits.Systems.SI.SI
+public import LeanUnits.Systems.SI.Units
+public import LeanUnits.Systems.SI.Prefix
+public import LeanUnits.Systems.Utils
+
+/-! Quantity symbols for SI units and their prefixed multiples. -/
+
+@[expose] public section
 
 namespace Units
 set_option allowUnsafeReducibility true
 
 -- base SI units quantities
-@[inline] def m   : SI Unit.meter := ⟨1.0⟩ -- 1 meter
-@[inline] def kg  : SI Unit.kilogram := ⟨1.0⟩ -- 1 kilogram
-@[inline] def s   : SI Unit.second := ⟨1.0⟩ -- 1 second
-@[inline] def A   : SI Unit.ampere := ⟨1.0⟩ -- 1 ampere
-@[inline] def K   : SI Unit.kelvin := ⟨1.0⟩ -- 1 kelvin
+@[inline] def m : SI Unit.meter := ⟨1.0⟩ -- 1 meter
+@[inline] def kg : SI Unit.kilogram := ⟨1.0⟩ -- 1 kilogram
+@[inline] def s : SI Unit.second := ⟨1.0⟩ -- 1 second
+@[inline] def A : SI Unit.ampere := ⟨1.0⟩ -- 1 ampere
+@[inline] def K : SI Unit.kelvin := ⟨1.0⟩ -- 1 kelvin
 @[inline] def mol : SI Unit.mole := ⟨1.0⟩ -- 1 mole
-@[inline] def cd  : SI Unit.candela := ⟨1.0⟩ -- 1 candela
+@[inline] def cd : SI Unit.candela := ⟨1.0⟩ -- 1 candela
 
 -- derived SI units quantities
 @[inline] def Hz : SI Unit.hertz := ⟨1.0⟩ -- 1 hertz

@@ -1,5 +1,11 @@
-import LeanUnits.Framework.Quantities.Basic
-import LeanUnits.Framework.Units.Basic
+module
+
+public import LeanUnits.Framework.Quantities.Basic
+public import LeanUnits.Framework.Units.Basic
+
+/-! SI quantities with floating-point values. -/
+
+@[expose] public section
 
 namespace Units
 

@@ -1,11 +1,13 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Group.InjSurj
-import LeanUnits.Framework.Quantities.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Group.InjSurj
+public import LeanUnits.Framework.Quantities.Basic
+public import Mathlib.Tactic
 
 /-!
 Credit to @TerrenceTao for these lemmas about Fomalizing quantities into the AddMonoidAlgebra.
@@ -14,6 +16,8 @@ https://github.com/teorth/analysis/blob/18d4fd7253ff17a05133d9b6b120b5f08f5ce6ad
 Permission was given to use his lemmas and definitions as a starting point for the formal
 side of the library.
 -/
+
+@[expose] public section
 
 namespace Units.Quantity
 
@@ -145,11 +149,11 @@ theorem val_mul [Mul α] (q₁ : Quantity d₁ α) (q₂ : Quantity d₂ α) :
   (q₁ * q₂).val = q₁.val * q₂.val := rfl
 
 @[simp]
-theorem val_div [Div α] (q₁ : Quantity d₁ α) (q₂ : Quantity d₂ α) :
+theorem val_div {α : Type} [Div α] (q₁ : Quantity d₁ α) (q₂ : Quantity d₂ α) :
   (q₁ / q₂).val = q₁.val / q₂.val := rfl
 
 @[simp]
-theorem val_inv [Inv α] (q : Quantity d α) : (q⁻¹).val = Inv.inv q.val := rfl
+theorem val_inv {α : Type} [Inv α] (q : Quantity d α) : (q⁻¹).val = Inv.inv q.val := rfl
 
 @[simp]
 theorem val_npow (q : Quantity d α) (n : ℕ) :
@@ -260,7 +264,7 @@ theorem deriv_div_real
   deriv (fun t => (f t) / (g t)) x =
     ↑((deriv f x * g x - ↑(f x * deriv g x)) / (g x)²) := by
   rw [← val_inj]
-  simp [deriv, cast]
+  simp only [deriv, cast, val_mul, val_div, val_sub, val_npow]
   rw [neZero_iff] at h_gx
   exact deriv_div (h_f_diff.differentiableAt) (h_g_diff.differentiableAt) h_gx
 
@@ -287,7 +291,7 @@ noncomputable instance instCoeFormal : CoeOut (Quantity d α) (Formal δ α) whe
   coe := toFormal
 
 @[simp]
-theorem toFormal_inj (q₁ q₂: Quantity d α) :
+theorem toFormal_inj (q₁ q₂ : Quantity d α) :
   (q₁ : Formal δ α) = (q₂ : Formal δ α) ↔ q₁ = q₂ :=
   AddMonoidAlgebra.single_right_inj.trans (val_inj q₁ q₂)
 
@@ -514,10 +518,8 @@ theorem square_add (a b : Quantity d α) : (a + b) ^ᵈ (2:ℕ) = a ^ᵈ 2 + ↑
   rw [Formal.toFormal_cast, toFormal_mul, toFormal_nsmul, Nat.cast_ofNat]
   ring
 
-theorem sq_add (a b : Quantity d α) : (a + b)² = a² + ↑(2 • a * b) + b² := by
-  simp [← Formal.toFormal_inj]
-  rw [Formal.toFormal_cast, toFormal_mul, toFormal_nsmul, Nat.cast_ofNat]
-  ring
+theorem sq_add (a b : Quantity d α) : (a + b)² = a² + ↑(2 • a * b) + b² :=
+  square_add a b
 
 protected theorem smul_mul_smul (c1 c2 : α) (q1 : Quantity d₁ α) (q2 : Quantity d₂ α) :
   (c1 • q1) * (c2 • q2) = (c1 * c2) • (q1 * q2) := by

@@ -1,13 +1,19 @@
-import LeanUnits.Systems.SI.SI
-import LeanUnits.Systems.SI.Units
-import LeanUnits.Systems.Macros
+module
+
+public import LeanUnits.Systems.SI.SI
+public import LeanUnits.Systems.SI.Units
+public import LeanUnits.Systems.Macros
+
+/-! The seven SI defining constants as quantities. -/
+
+@[expose] public section
 
 -- these 7 SI Constants are defined as quantities with their own unit.
 -- So that they are not reduced away by default.
 namespace Units
 
 namespace Internal
-open Unit Conversion
+open Units.Unit Conversion
 
 def_derived_unit speed_of_light := "c" from meter/second with scale 299792458
 def_derived_unit planck_constant := "h" from joule*second with scale (662607015/10^42)

@@ -1,9 +1,13 @@
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Framework.Quantities.Lemmas
-import LeanUnits.Framework.Quantities.Scaler
-import LeanUnits.Systems.Formal
-import LeanUnits.Systems.SI.Units
-import Mathlib.Basic.Real.Basic
+module
+
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Framework.Quantities.Lemmas
+public import LeanUnits.Framework.Quantities.Scaler
+public import LeanUnits.Systems.Formal
+public import LeanUnits.Systems.SI.Units
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace formal
 open Units Real
@@ -51,7 +55,8 @@ lemma newtons_second_law_isDimensionallyCorrect :
     funext F m a
     apply propext
     change ((Inv.inv Dimension.Force.PrimeScale) • F =
-      ((Inv.inv Dimension.Mass.PrimeScale) • m) * ((Inv.inv Dimension.Acceleration.PrimeScale) • a)) ↔ F = m * a
+      ((Inv.inv Dimension.Mass.PrimeScale) • m) *
+        ((Inv.inv Dimension.Acceleration.PrimeScale) • a)) ↔ F = m * a
     have factor : (Inv.inv Dimension.Force.PrimeScale) =
         (Inv.inv Dimension.Mass.PrimeScale) * (Inv.inv Dimension.Acceleration.PrimeScale) := by
       rw [Dimension.Force, Dimension.PrimeScale.scaler_mul, mul_inv_rev, mul_comm]
@@ -73,9 +78,11 @@ lemma einstein_mass_energy_equivalence_isDimensionallyCorrect :
     Quantity.IsDimensionallyCorrect einstein_mass_energy_equivalence_val := by
     funext E m c
     apply propext
-    change ((Inv.inv Dimension.Energy.PrimeScale) * E.val = ((Inv.inv Dimension.Mass.PrimeScale) * m.val) *
-      ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2) ↔ E.val = m.val * c.val ^ 2
-    have scaled : ((Inv.inv Dimension.Mass.PrimeScale) * m.val) * ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2 =
+    change ((Inv.inv Dimension.Energy.PrimeScale) * E.val =
+      ((Inv.inv Dimension.Mass.PrimeScale) * m.val) *
+        ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2) ↔ E.val = m.val * c.val ^ 2
+    have scaled : ((Inv.inv Dimension.Mass.PrimeScale) * m.val) *
+        ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2 =
         (Inv.inv Dimension.Energy.PrimeScale) * (m.val * c.val ^ 2) := by
       rw [energy_dimension, Dimension.PrimeScale.scaler_add, Dimension.PrimeScale.scaler_nsmul,
         mul_inv_rev, ← inv_pow]

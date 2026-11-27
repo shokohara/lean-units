@@ -1,10 +1,15 @@
+module
 
-import Mathlib.Algebra.Group.Action.Basic
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.Dimensions.Lemmas
-import LeanUnits.Framework.Quantities.Basic
-import LeanUnits.Framework.Quantities.Lemmas
-import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Group.Action.Basic
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.Dimensions.Lemmas
+public import LeanUnits.Framework.Quantities.Basic
+public import LeanUnits.Framework.Quantities.Lemmas
+public import Mathlib.Basic.Real.Basic
+
+/-! Scaling operations on quantities, functions, linear maps, and continuous linear maps. -/
+
+@[expose] public section
 
 namespace Units.Quantity
 

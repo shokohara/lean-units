@@ -1,6 +1,13 @@
-import LeanUnits.Systems.ExtraSI
-import LeanUnits.Systems.Imperial
-import LeanUnits.Systems.SI.Constants
+module
+
+public import LeanUnits.Systems.ExtraSI
+public import LeanUnits.Systems.Imperial
+public import LeanUnits.Systems.SI.Constants
+meta import LeanUnits.Systems.ExtraSI
+meta import LeanUnits.Systems.Imperial
+meta import LeanUnits.Systems.SI.Constants
+
+@[expose] public section
 
 open Units
 -- pretrry print Float using scientific notation
@@ -75,7 +82,8 @@ def electron_mass_kg2 : SI Unit.kilogram := electron_mass_ev.convert
 #check_failure kg/s + ↑(s/kg)
 def computable := kg/s + ↑(s/kg).inv
 
-@[simp] def light_year := Unit.defineDerivedUnit "ly" Unit.meter (Conversion.scale (9460728 * 10^9) (by simp))
+@[simp] def light_year :=
+  Unit.defineDerivedUnit "ly" Unit.meter (Conversion.scale (9460728 * 10^9) (by simp))
 
 def ly : SI light_year := ⟨1.0⟩
 

@@ -1,5 +1,11 @@
-import LeanUnits.Systems.ExtraSI.Units
-import LeanUnits.Systems.SI.Quantities
+module
+
+public import LeanUnits.Systems.ExtraSI.Units
+public import LeanUnits.Systems.SI.Quantities
+
+/-! Quantity symbols for non-SI units such as litres, tonnes, and bars. -/
+
+@[expose] public section
 
 namespace Units
 

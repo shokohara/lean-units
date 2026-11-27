@@ -1,5 +1,9 @@
-import Batteries.Data.Float.Rat
-import Batteries.Classes.RatCast
+module
+
+public import Batteries.Data.Float.Rat
+public import Batteries.Classes.RatCast
+
+@[expose] public section
 
 namespace Units
 

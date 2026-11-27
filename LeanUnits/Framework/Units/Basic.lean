@@ -1,10 +1,16 @@
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.Conversions.Basic
-import LeanUnits.Framework.Utils.Format
-import Mathlib.Data.DFinsupp.Defs
-import Mathlib.Data.DFinsupp.BigOperators
-import Batteries.Data.Float.Rat
-import Mathlib.Data.Rat.Defs
+module
+
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.Conversions.Basic
+public import LeanUnits.Framework.Utils.Format
+public import Mathlib.Data.DFinsupp.Defs
+public import Mathlib.Data.DFinsupp.BigOperators
+public import Batteries.Data.Float.Rat
+public import Mathlib.Data.Rat.Defs
+
+/-! Units with dimensions and conversions, and the operations for defining derived units. -/
+
+@[expose] public section
 
 namespace Units
 

@@ -1,6 +1,12 @@
-import LeanUnits.Systems.SI
-import LeanUnits.Systems.SI.Constants
-import LeanUnits.Systems.ExtraSI
+module
+
+public import LeanUnits.Systems.SI
+public import LeanUnits.Systems.SI.Constants
+public import LeanUnits.Systems.ExtraSI
+meta import LeanUnits.Systems.SI
+meta import LeanUnits.Systems.SI.Constants
+
+@[expose] public section
 
 open Units
 

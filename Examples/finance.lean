@@ -1,4 +1,9 @@
-import LeanUnits.Systems.SI
+module
+
+public import LeanUnits.Systems.SI
+meta import LeanUnits.Systems.SI
+
+@[expose] public section
 
 open Units
 

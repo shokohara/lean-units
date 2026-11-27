@@ -1,8 +1,14 @@
-import Batteries.Data.Float.Rat
-import Mathlib.Data.Rat.Defs
-import Mathlib.Data.Rat.Init
-import Mathlib.Data.Rat.Lemmas
-import LeanUnits.Framework.SimpSets
+module
+
+public import Batteries.Data.Float.Rat
+public import Mathlib.Data.Rat.Defs
+public import Mathlib.Data.Rat.Init
+public import Mathlib.Data.Rat.Lemmas
+public import LeanUnits.Framework.SimpSets
+
+/-! Affine conversions between units, with rational scale factors and offsets. -/
+
+@[expose] public section
 
 namespace Units
 

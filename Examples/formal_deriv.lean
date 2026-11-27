@@ -1,6 +1,10 @@
-import LeanUnits.Systems.Formal
-import LeanUnits.Framework.Quantities.Lemmas
-import Mathlib.Basic.Real.Basic
+module
+
+public import LeanUnits.Systems.Formal
+public import LeanUnits.Framework.Quantities.Lemmas
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace formal
 open Units Real Dimension
@@ -21,7 +25,7 @@ theorem simp_over_time (t : WithDim Time) (v0 : WithDim Speed) (angle : ℝ) :
 -- proof using only mathlib lemmas
 theorem simp_over_time' (t : WithDim Time) (v0 : WithDim Speed) (angle : ℝ) :
     Quantity.deriv (fun t => Real.cos angle • v0 * t) t = ↑(Real.cos angle•v0) := by
-  simp [Quantity.deriv, Quantity.cast]
+  apply (Quantity.val_inj _ _).mp
   change deriv (fun t : ℝ => Real.cos angle • v0.val * t) t.val = Real.cos angle * v0.val
   rw [deriv_const_mul]
   · rw [_root_.smul_eq_mul, deriv_id'', mul_one]

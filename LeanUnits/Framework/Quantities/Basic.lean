@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Defs
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.Dimensions.Tactic
-import LeanUnits.Framework.Conversions.Basic
-import LeanUnits.Framework.Utils.DPow
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.Dimensions.Tactic
+public import LeanUnits.Framework.Conversions.Basic
+public import LeanUnits.Framework.Utils.DPow
+
+/-! Quantities indexed by units, their arithmetic, and dimension-preserving casts. -/
+
+@[expose] public section
 
 namespace Units
 

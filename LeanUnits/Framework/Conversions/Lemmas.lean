@@ -1,8 +1,14 @@
-import Batteries.Data.Float.Rat
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.Tactic
-import LeanUnits.Framework.Conversions.Basic
-import LeanUnits.Framework.Utils.Rat
+module
+
+public import Batteries.Data.Float.Rat
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.Tactic
+public import LeanUnits.Framework.Conversions.Basic
+public import LeanUnits.Framework.Utils.Rat
+
+/-! Laws for composing conversions and applying conversions with zero offset. -/
+
+@[expose] public section
 
 namespace Units.Conversion
 
@@ -89,23 +95,23 @@ theorem factor_zsmul {c : Conversion} (s : ℤ) : (s • c).factor = c.factor ^ 
 theorem factor_div_self_cancel {c : Conversion} : (c/c).factor = 1 := by
   rw [factor_div, div_self c.factor_ne_zero]
 
-theorem scalable_apply {α} [RatCast α] [Field α] [RatCastClass α]
+theorem scalable_apply {α} [Field α] [RatCastClass α]
   (c : Conversion) (x : α) (h : Scalable c) :
   c.apply x = x * c.factor := by
   unfold Scalable at h
   simp only [apply, h, RatCastClass.zero_cast, _root_.add_zero]
 
-theorem scalable_convert {α} [RatCast α] [Field α] [RatCastClass α]
+theorem scalable_convert {α} [Field α] [RatCastClass α]
   (c1 c2 : Conversion) (x : α) (h1 : Scalable c1) (h2 : Scalable c2) :
   convert c1 c2 x = x * ↑(c1.factor/c2.factor) := by
   simp only [convert, scalable_apply, scalable_div, h1, h2, factor_div]
 
-theorem scalable_convert_same_eq_id {α} [RatCast α] [Field α] [RatCastClass α]
+theorem scalable_convert_same_eq_id {α} [Field α] [RatCastClass α]
   (c : Conversion) (x : α) (h : Scalable c) :
   convert c c x = x := by
   simp only [scalable_convert, h, div_self c.factor_ne_zero, RatCastClass.one_cast, mul_one]
 
-theorem convert_zero_eq_id {α} [RatCast α] [Field α] [RatCastClass α] (x : α) :
+theorem convert_zero_eq_id {α} [Field α] [RatCastClass α] (x : α) :
   convert 0 0 x = x := by
   simp only [scalable_convert_same_eq_id, scalable_zero]
 

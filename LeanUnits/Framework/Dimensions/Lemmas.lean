@@ -1,5 +1,11 @@
-import LeanUnits.Framework.Dimensions.Basic
-import LeanUnits.Framework.SimpSets
+module
+
+public import LeanUnits.Framework.Dimensions.Basic
+public import LeanUnits.Framework.SimpSets
+
+/-! Arithmetic of dimensions and criteria for base and single dimensions. -/
+
+@[expose] public section
 
 namespace Units.Dimension
 
@@ -27,21 +33,13 @@ theorem neg_ne_zero {d : Dimension} (hd : d ≠ 0) : -d ≠ 0 := by
 Subtraction of two different dimensions is non-zero.
 -/
 theorem sub_ne_zero_of_ne {d1 d2 : Dimension} (h : d1 ≠ d2) : d1 - d2 ≠ 0 := by
-  intro h0
-  have h1 := congrArg (fun x => x + d2) h0
-  simp [sub_eq_add_neg, add_comm, add_left_comm] at h1
-  exact h h1
+  exact sub_ne_zero.mpr h
 
 /--
 Addition of two dimensions that are not negatives of each other is non-zero.
 -/
 theorem add_ne_zero_of_ne_neg {d1 d2 : Dimension} (h : d1 ≠ -d2) : d1 + d2 ≠ 0 := by
-  intro h0
-  have : d1 = -d2 := by
-    have h1 := congrArg (fun x => x + -d2) h0
-    simp [add_comm, add_assoc] at h1
-    exact h1
-  exact h this
+  exact fun h0 => h (eq_neg_of_add_eq_zero_left h0)
 
 /--
 Multiplying a dimension by a rational is zero
@@ -202,7 +200,7 @@ theorem IsSingle.add_ne_zero {d1 d2 : Dimension}
   intro hd
   apply congrArg Dimension._impl at hd
   replace hd : d1._impl + d2._impl = 0 := by exact hd
-  replace hd : d1._impl = -d2._impl := by apply congrArg (· - d2._impl) at hd; simp at hd; exact hd
+  replace hd : d1._impl = -d2._impl := eq_neg_of_add_eq_zero_left hd
   obtain ⟨hq1, hd1⟩ := h1.name_exponent_spec
   obtain ⟨hq2, hd2⟩ := h2.name_exponent_spec
   rw [hd1, hd2] at hd

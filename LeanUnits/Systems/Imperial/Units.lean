@@ -1,6 +1,12 @@
-import LeanUnits.Framework.Units.Basic
-import LeanUnits.Systems.Dimensions
-import LeanUnits.Systems.SI.Units
+module
+
+public import LeanUnits.Framework.Units.Basic
+public import LeanUnits.Systems.Dimensions
+public import LeanUnits.Systems.SI.Units
+
+/-! Imperial units and their conversions to SI units. -/
+
+@[expose] public section
 
 namespace Units.Unit
 open Conversion
