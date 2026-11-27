@@ -1,4 +1,4 @@
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 import Mathlib.Data.Rat.Defs
 import Mathlib.Data.Rat.Init
 import Mathlib.Data.Rat.Lemmas
@@ -201,7 +201,8 @@ theorem zsmul_add_one (s : Int) (c : Conversion) : zsmul (s+1) c = add (zsmul s 
   · simp only [zsmul, Int.cast_add, Int.cast_one, add_mul, one_mul, add]
 
 theorem zsmul_succ' (n : Nat) (c : Conversion) : zsmul (↑n.succ) c = zsmul (↑n) c + c := by
-  simpa only [add] using (zsmul_add_one (s := (n : Int)) (c := c))
+  rw [Int.natCast_succ]
+  exact zsmul_add_one n c
 
 theorem zsmul_neg' (n : Nat) (c : Conversion) :
   zsmul (Int.negSucc n) c = (zsmul (↑n.succ) c).neg := by

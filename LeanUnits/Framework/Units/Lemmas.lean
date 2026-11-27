@@ -83,7 +83,7 @@ theorem zsmul_unit_dim (c : ℤ) (u : Unit) :
   (c • u).dimension = c • u.dimension := by
   cases c with
   | ofNat n =>
-      simp only [Int.ofNat_eq_coe, natCast_zsmul, nsmul_unit_dim n u]
+      simp only [Int.ofNat_eq_natCast, natCast_zsmul, nsmul_unit_dim n u]
   | negSucc n =>
       simp only [negSucc_zsmul, neg_unit_dim, nsmul_unit_dim]
 
@@ -148,7 +148,7 @@ theorem zsmul_unit_conv (c : ℤ) (u : Unit) :
   (c • u).conversion = c • u.conversion := by
   cases c with
   | ofNat n =>
-      simp only [Int.ofNat_eq_coe, natCast_zsmul, nsmul_unit_conv n u]
+      simp only [Int.ofNat_eq_natCast, natCast_zsmul, nsmul_unit_conv n u]
   | negSucc n =>
       simp only [negSucc_zsmul, neg_unit_conv, nsmul_unit_conv]
 

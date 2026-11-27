@@ -2,7 +2,7 @@ import Mathlib.Data.DFinsupp.Defs
 import Mathlib.Data.DFinsupp.Module
 import Mathlib.Data.DFinsupp.Notation
 import Mathlib.Data.DFinsupp.BigOperators
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 import Mathlib.Data.Rat.Init
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Algebra.Group.TransferInstance
@@ -133,7 +133,7 @@ lemma IsSingle.name_exponent_spec {d : Dimension} (h : d.IsSingle) :
 def DecidableNEqZero.{u} (α : Type u) [Zero α] :=
   (x : α) → Decidable (x ≠ 0)
 
-instance instEquiv : Dimension ≃ DFinsupp (fun _ : String => ℚ) :=
+def instEquiv : Dimension ≃ DFinsupp (fun _ : String => ℚ) :=
   ⟨Dimension._impl, Dimension.mk, by intro x; cases x; rfl, by intro y; rfl⟩
 
 @[simp]
@@ -167,9 +167,8 @@ instance instSetoidUnit : Setoid Dimension where
   r := (· = ·)
   iseqv := ⟨fun _ => rfl, fun {_ _} h => h.symm, fun {_ _ _} h1 h2 => h1.trans h2⟩
 
-instance instDecidableEquivDimension (a b : Dimension) : Decidable (a ≈ b) := by
-  dsimp [HasEquiv.Equiv, instSetoidUnit]
-  infer_instance
+instance instDecidableEquivDimension (a b : Dimension) : Decidable (a ≈ b) :=
+  inferInstanceAs (Decidable (a = b))
 
 -- implement convenient syntax for dimensions, because addition is confusing
 instance : One Dimension where

@@ -8,7 +8,6 @@ import LeanUnits.Systems.Utils
 
 namespace Units
 set_option allowUnsafeReducibility true
-set_option linter.style.commandStart false
 
 -- base SI units quantities
 @[inline] def m   : SI Unit.meter := ⟨1.0⟩ -- 1 meter

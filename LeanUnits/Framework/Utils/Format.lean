@@ -1,4 +1,4 @@
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 
 namespace Units
 

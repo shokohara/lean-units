@@ -3,7 +3,7 @@ import LeanUnits.Framework.Conversions.Basic
 import LeanUnits.Framework.Utils.Format
 import Mathlib.Data.DFinsupp.Defs
 import Mathlib.Data.DFinsupp.BigOperators
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 import Mathlib.Data.Rat.Defs
 
 namespace Units
@@ -37,7 +37,7 @@ structure Unit where
 
 namespace Unit
 
-instance instEquiv : Unit ≃ (DFinsupp (fun _ : String => UnitChoice)) where
+def instEquiv : Unit ≃ (DFinsupp (fun _ : String => UnitChoice)) where
   toFun := Unit._impl
   invFun := Unit.mk
 
@@ -92,9 +92,8 @@ instance instSetoidUnit : Setoid Unit where
   ⟩
 
 -- decidable equivalence of units
-instance instDecidableEquivUnit (u1 u2 : Unit) : Decidable (u1 ≈ u2) := by
-  dsimp [HasEquiv.Equiv, instSetoidUnit]
-  infer_instance
+instance instDecidableEquivUnit (u1 u2 : Unit) : Decidable (u1 ≈ u2) :=
+  inferInstanceAs (Decidable (u1.dimension = u2.dimension ∧ u1.conversion = u2.conversion))
 
 /--
 Define a base unit with a given name and dimension.

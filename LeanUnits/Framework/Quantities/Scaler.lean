@@ -4,7 +4,7 @@ import LeanUnits.Framework.Dimensions.Basic
 import LeanUnits.Framework.Dimensions.Lemmas
 import LeanUnits.Framework.Quantities.Basic
 import LeanUnits.Framework.Quantities.Lemmas
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 namespace Units.Quantity
 
@@ -144,7 +144,7 @@ noncomputable instance instScalerFunIn {M1 M2 : Type} [Scaler M1] :
     simpa [Scaler.scale_inv_scale_cancel] using congrFun h (Scaler.scale m1)
   scale_scale_inv_cancel f := by
     funext m1
-    rw [Scaler.scale_scale_inv_cancel m1]
+    exact congrArg f (Scaler.scale_scale_inv_cancel m1)
 
 @[simp]
 lemma Scaler.scale_fun_in_def {M1 M2 : Type} [Scaler M1] (f : M1 → M2) (m1 : M1) :
@@ -226,12 +226,10 @@ noncomputable instance instContinuousLinearScalerQuantity
   ContinuousLinearScaler (α:=ℝ) (Quantity d ℝ) where
   scale_cont := by
     rw [MulScaler.scale_def']
-    apply Continuous.const_smul
-    exact continuous_id'
+    exact continuous_const_smul _
   scale_inv_cont := by
     rw [MulScaler.scale_inv_def']
-    apply Continuous.const_smul
-    exact continuous_id'
+    exact continuous_const_smul _
 
 /--
 A Scaler is dimensionally correct if scaling it does not change its value.

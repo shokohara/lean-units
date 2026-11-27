@@ -1,7 +1,4 @@
 import Mathlib.Data.Nat.Basic
-import Batteries.WF
-
-
 
 namespace Units
 variable {m n k : ℕ} {p q : ℕ → Prop}

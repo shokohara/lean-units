@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.MeasurableSpace.Defs
 import LeanUnits.Framework.Dimensions.Basic
@@ -117,7 +118,7 @@ def le [LE α] (q1 q2 : Quantity d α) : Prop := q1.val ≤ q2.val
 instance [LE α] : LE (Quantity d α) where
     le := le
 
-def dimension [HasDimension δ] (_ : Quantity d α) : Dimension := 𝒟 d
+@[dimension_set] def dimension [HasDimension δ] (_ : Quantity d α) : Dimension := 𝒟 d
 def conversion [HasConversion δ] (_ : Quantity d α) : Conversion := 𝒞 d
 def units (_ : Quantity d α) : δ := d
 

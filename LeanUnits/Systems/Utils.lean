@@ -1,6 +1,5 @@
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 import Batteries.Classes.RatCast
-import Batteries.Data.Rat.Float
 
 namespace Units
 

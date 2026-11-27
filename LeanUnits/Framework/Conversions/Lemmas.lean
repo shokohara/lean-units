@@ -1,4 +1,4 @@
-import Batteries.Data.Rat
+import Batteries.Data.Float.Rat
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic
 import LeanUnits.Framework.Conversions.Basic

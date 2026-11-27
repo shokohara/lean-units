@@ -21,13 +21,13 @@ def formatScientific (x : Float) (precision : Nat := 6) : String :=
             else
                 (mantissaRounded, exp)
         let s := adjustedMantissa.toStringFull
-        let parts := s.split (· == '.')
+        let parts := (s.split '.').toList
         match parts with
         | [intPart, fracPart] =>
                 let fracPart := fracPart.take precision
-                let fracTrimmed := fracPart.dropRightWhile (· == '0')
-                let fracFinal := if fracTrimmed.isEmpty then "0" else fracTrimmed
-                sign ++ intPart ++ "." ++ fracFinal ++ "e" ++ toString adjustedExp.toInt64
+                let fracTrimmed := fracPart.dropEndWhile '0'
+                let fracFinal := if fracTrimmed.isEmpty then "0" else fracTrimmed.copy
+                sign ++ intPart.copy ++ "." ++ fracFinal ++ "e" ++ toString adjustedExp.toInt64
         | _ => sign ++ s ++ "e" ++ toString adjustedExp.toInt64
 
 instance : Repr Float where

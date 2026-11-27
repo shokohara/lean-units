@@ -1,5 +1,8 @@
 import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Group.InjSurj
 import LeanUnits.Framework.Quantities.Basic
 import Mathlib.Tactic
@@ -125,29 +128,11 @@ instance instAddGroup : AddGroup (Quantity d α) where
     intro a
     rw [← val_inj]
     simp only [val_add, val_neg, neg_add_cancel, val_zero]
-  nsmul_zero := by
-    intro a
-    rw [nsmul, ← val_inj]
-    simp only [zero_nsmul, val_zero]
-  nsmul_succ := by
-    intro n a
-    rw [nsmul, nsmul, ← val_inj]
-    simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_one, add_mul, one_mul, val_add]
-  zsmul_zero' := by
-    intro a
-    rw [zsmul, ← val_inj]
-    simp only [zero_smul, val_zero]
-  zsmul_succ' := by
-    intro n a
-    rw [zsmul, zsmul, ← val_inj]
-    simp only [zsmul_eq_mul, Int.cast_natCast, val_add,Nat.cast_succ, add_mul,
-    val_add,add_mul, zsmul_eq_mul, Int.cast_add, Int.cast_natCast, Nat.succ_eq_add_one]
-    ring
-  zsmul_neg' := by
-    intro n a
-    rw [zsmul, zsmul, ← val_inj]
-    simp only [Int.negSucc_eq, zsmul_eq_mul, Int.cast_add, Int.cast_neg,
-      Int.cast_natCast, Nat.succ_eq_add_one, Nat.cast_add, val_neg, neg_mul,Nat.cast_one]
+  nsmul_zero a := (val_inj _ _).mp (AddMonoid.nsmul_zero a.val)
+  nsmul_succ n a := (val_inj _ _).mp (AddMonoid.nsmul_succ n a.val)
+  zsmul_zero' a := (val_inj _ _).mp (SubNegMonoid.zsmul_zero' a.val)
+  zsmul_succ' n a := (val_inj _ _).mp (SubNegMonoid.zsmul_succ' n a.val)
+  zsmul_neg' n a := (val_inj _ _).mp (SubNegMonoid.zsmul_neg' n a.val)
 
 instance : AddCommGroup (Quantity d α) where
   add_comm := by
@@ -211,25 +196,30 @@ theorem coe_sub (a b : α) :
   simp only [ofField]
   rfl
 
-def differentiable [NontriviallyNormedField α]
+section
+variable {α : Type} [NontriviallyNormedField α]
+
+def differentiable
   (f : Quantity d₁ α → Quantity d₂ α) : Prop := Differentiable α (fun t : α => (f ⟨t⟩).val)
 
-theorem differentiable_fun_id [NontriviallyNormedField α] :
+theorem differentiable_fun_id :
   differentiable (fun t : Quantity d₁ α => t) := by
   rw [differentiable]
   exact _root_.differentiable_fun_id
 
-theorem deriv_qconst [NontriviallyNormedField α] (x : Quantity d₁ α) (c : Quantity d₂ α) :
+theorem deriv_qconst (x : Quantity d₁ α) (c : Quantity d₂ α) :
   deriv (fun _ => c ) x = 0 := by
   rw [← val_inj]
   simp only [deriv]
   exact _root_.deriv_const x.val c.val
 
-theorem deriv_id [NontriviallyNormedField α] (x : Quantity d₁ α) :
+theorem deriv_id (x : Quantity d₁ α) :
   deriv (fun t => t) x = 1 := by
   rw [← val_inj]
   simp only [deriv]
   exact _root_.deriv_id x.val
+
+end
 
 -- to do generalize to α, but we get errors for now
 theorem deriv_const_smul_real
@@ -298,15 +288,8 @@ noncomputable instance instCoeFormal : CoeOut (Quantity d α) (Formal δ α) whe
 
 @[simp]
 theorem toFormal_inj (q₁ q₂: Quantity d α) :
-  (q₁ : Formal δ α) = (q₂ : Formal δ α) ↔ q₁ = q₂ := by
-  constructor
-  · simp only [toFormal, ← val_inj]
-    intro h
-    replace h := congr($h d)
-    repeat rw [Finsupp.single_eq_same] at h
-    exact h
-  · intro h
-    rw [h]
+  (q₁ : Formal δ α) = (q₂ : Formal δ α) ↔ q₁ = q₂ :=
+  AddMonoidAlgebra.single_right_inj.trans (val_inj q₁ q₂)
 
 @[simp]
 theorem toFormal_cast (q : Quantity d₁ α) (h : d₁ = d₂ := by module) :
@@ -316,7 +299,7 @@ theorem toFormal_cast (q : Quantity d₁ α) (h : d₁ = d₂ := by module) :
 
 @[simp, norm_cast]
 theorem toFormal_zero : ((0:Quantity d α): Formal δ α) = 0 := by
-  simp only [toFormal, val_zero, Finsupp.single_zero]
+  simp only [toFormal, val_zero, AddMonoidAlgebra.single_zero]
 
 @[simp, norm_cast]
 theorem toFormal_one : ((1:Quantity (0:δ) α): Formal δ α) = 1 := by
@@ -326,17 +309,17 @@ theorem toFormal_one : ((1:Quantity (0:δ) α): Formal δ α) = 1 := by
 @[simp, norm_cast]
 theorem toFormal_add (q₁ q₂ : Quantity d α) :
   ((q₁ + q₂:Quantity d α):Formal δ α) = (q₁:Formal δ α) + (q₂:Formal δ α) := by
-  simp only [toFormal, val_add, Finsupp.single_add]
+  simp only [toFormal, val_add, AddMonoidAlgebra.single_add]
 
 @[simp, norm_cast]
 theorem toFormal_neg (q : Quantity d α) :
   ((-q:Quantity d α):Formal δ α) = -(q:Formal δ α) := by
-  simp only [toFormal, val_neg, Finsupp.single_neg]
+  simp only [toFormal, val_neg, AddMonoidAlgebra.single_neg]
 
 @[simp, norm_cast]
 theorem toFormal_sub (q₁ q₂ : Quantity d α) :
   ((q₁ - q₂ :Quantity d α):Formal δ α) = (q₁:Formal δ α) - (q₂:Formal δ α) := by
-  simp only [toFormal, val_sub, Finsupp.single_sub]
+  simp only [toFormal, val_sub, AddMonoidAlgebra.single_sub]
 
 @[norm_cast, simp]
 theorem toFormal_pow (q : Quantity d α) (n : ℕ) :
@@ -387,7 +370,7 @@ theorem toFormal_smul (c : α) (q : Quantity d α)
 theorem smul_eq_mul (c : α) (x : Formal δ α) : c • x = (c:Formal δ α) * x := by
   ext n
   rw [toFormal, coe_val]
-  rw [Finsupp.smul_apply, AddMonoidAlgebra.single_zero_mul_apply, _root_.smul_eq_mul]
+  rw [AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_single_zero_mul, _root_.smul_eq_mul]
 
 @[simp]
 theorem nsmul_eq_mul (c : ℕ) (x : Formal δ α) : c • x = (c:Formal δ α) * x := by

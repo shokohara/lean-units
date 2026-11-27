@@ -1,5 +1,5 @@
 name = "lean-units"
-version = "4.24.0"
+version = "4.36.0"
 keywords = ["math"]
 defaultTargets = ["LeanUnits"]
 
@@ -13,6 +13,8 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LeanUnits"

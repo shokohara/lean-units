@@ -298,7 +298,7 @@ theorem scaler_npow (d : Dimension) (n : ℕ) :
 theorem scaler_zsmul (d : Dimension) (n : ℤ) :
   PrimeScale (n • d) = (PrimeScale d) ^ n := by
   cases n with
-  | ofNat n => rw [Int.ofNat_eq_coe, natCast_zsmul, scaler_nsmul, zpow_natCast]
+  | ofNat n => rw [Int.ofNat_eq_natCast, natCast_zsmul, scaler_nsmul, zpow_natCast]
   | negSucc n => rw [negSucc_zsmul, scaler_neg, scaler_nsmul, zpow_negSucc]
 
 theorem scaler_zpow (d : Dimension) (n : ℤ) :

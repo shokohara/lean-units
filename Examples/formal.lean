@@ -3,7 +3,7 @@ import LeanUnits.Framework.Quantities.Lemmas
 import LeanUnits.Framework.Quantities.Scaler
 import LeanUnits.Systems.Formal
 import LeanUnits.Systems.SI.Units
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 namespace formal
 open Units Real
@@ -49,12 +49,19 @@ lemma newtons_second_law_dim_check
 lemma newtons_second_law_isDimensionallyCorrect :
     Quantity.IsDimensionallyCorrect newtons_second_law := by
     funext F m a
-    unfold newtons_second_law
-    simp_dim
-    repeat rw [←Dimension.PrimeScale.scaler_neg]
-    rw [Quantity.smul_mul_smul, ←Dimension.PrimeScale.scaler_add, ←neg_add]
-    apply smul_right_inj
-    exact Dimension.PrimeScale.scaler_ne_zero
+    apply propext
+    change ((Inv.inv Dimension.Force.PrimeScale) • F =
+      ((Inv.inv Dimension.Mass.PrimeScale) • m) * ((Inv.inv Dimension.Acceleration.PrimeScale) • a)) ↔ F = m * a
+    have factor : (Inv.inv Dimension.Force.PrimeScale) =
+        (Inv.inv Dimension.Mass.PrimeScale) * (Inv.inv Dimension.Acceleration.PrimeScale) := by
+      rw [Dimension.Force, Dimension.PrimeScale.scaler_mul, mul_inv_rev, mul_comm]
+    rw [Quantity.smul_mul_smul, ← factor]
+    exact smul_right_inj (inv_ne_zero Dimension.PrimeScale.scaler_ne_zero)
+
+private theorem energy_dimension : Dimension.Energy = Dimension.Mass + 2 • Dimension.Speed := by
+  simp only [Dimension.Energy, Dimension.Force, Dimension.Acceleration, Dimension.Speed,
+    Dimension.mul_eq_add, Dimension.div_eq_sub, Dimension.npow_eq_nsmul]
+  abel
 
 def einstein_mass_energy_equivalence_val
     (E : WithDim Dimension.Energy)
@@ -64,27 +71,17 @@ def einstein_mass_energy_equivalence_val
 
 lemma einstein_mass_energy_equivalence_isDimensionallyCorrect :
     Quantity.IsDimensionallyCorrect einstein_mass_energy_equivalence_val := by
-        funext E m c
-        unfold einstein_mass_energy_equivalence_val
-        simp_dim
-        have h_m : (Real.instInv.inv Dimension.Mass.PrimeScale) * m.val =
-            (Real.instInv.inv Dimension.Mass.PrimeScale) • m.val := by
-          rw [Quantity.val_smul_eq_mul]
-        have h_c : ((Real.instInv.inv (Dimension.Length - Dimension.Time).PrimeScale) * c.val) ^ 2 =
-            (Real.instInv.inv (Dimension.Length - Dimension.Time).PrimeScale)^2 • c.val ^ 2 := by
-            rw [←smul_pow, Quantity.val_smul_eq_mul]
-        rw [←Quantity.val_smul_eq_mul , h_m, h_c,_root_.smul_mul_smul]
-        repeat rw [←Dimension.PrimeScale.scaler_neg]
-        rw [←Dimension.PrimeScale.scaler_nsmul, ←Dimension.PrimeScale.scaler_add ]
-        have h_p1 : -(Dimension.Mass + (Dimension.Length - 2 • Dimension.Time) + Dimension.Length) =
-            -(Dimension.Mass + 2 • (Dimension.Length - Dimension.Time)) := by
-            module
-        have h_p2 : -Dimension.Mass + 2 • -(Dimension.Length - Dimension.Time) =
-            -(Dimension.Mass + 2 • (Dimension.Length - Dimension.Time)) := by
-            module
-        rw [h_p1, h_p2]
-        apply smul_right_inj
-        exact Dimension.PrimeScale.scaler_ne_zero
+    funext E m c
+    apply propext
+    change ((Inv.inv Dimension.Energy.PrimeScale) * E.val = ((Inv.inv Dimension.Mass.PrimeScale) * m.val) *
+      ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2) ↔ E.val = m.val * c.val ^ 2
+    have scaled : ((Inv.inv Dimension.Mass.PrimeScale) * m.val) * ((Inv.inv Dimension.Speed.PrimeScale) * c.val) ^ 2 =
+        (Inv.inv Dimension.Energy.PrimeScale) * (m.val * c.val ^ 2) := by
+      rw [energy_dimension, Dimension.PrimeScale.scaler_add, Dimension.PrimeScale.scaler_nsmul,
+        mul_inv_rev, ← inv_pow]
+      ring
+    rw [scaled]
+    exact mul_right_inj' (inv_ne_zero Dimension.PrimeScale.scaler_ne_zero)
 
 def einstein_mass_energy_equivalence
     (E : WithDim Dimension.Energy)

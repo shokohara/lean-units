@@ -1,6 +1,6 @@
 import Batteries.Data.List.Basic
 import Mathlib.Data.List.Induction
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Data.Nat.Nth
@@ -31,7 +31,6 @@ theorem string_to_nat_inj : Function.Injective string_to_nat := by
   let B : ℕ := UInt32.size + 1
   let dig (c : Char) : ℕ := c.toNat + 1
   let encList (cs : List Char) : ℕ := cs.foldl (fun h c => h * B + dig c) 0
-  have encode_eq (s : String) : string_to_nat s = encList s.toList := by rfl
   have base_pos : 0 < B := by decide
   have dig_lt_base (c : Char) : dig c < B := Nat.succ_lt_succ (UInt32.toNat_lt c.val)
   have enc_append (cs : List Char) (c : Char) :
@@ -54,11 +53,10 @@ theorem string_to_nat_inj : Function.Injective string_to_nat := by
     rw [← Char.ofNat_toNat a, ← Char.ofNat_toNat b, Nat.add_right_cancel h]
   -- Now we can decode both side images back to character lists and conclude equality
   have hdigits : digits (string_to_nat s1) = digits (string_to_nat s2) := by rw [h]
-  have hmap s : digits (string_to_nat s) = s.toList.map dig := by rw [encode_eq,
-    String.toList, digits_enc]
+  have hmap s : digits (string_to_nat s) = s.toList.map dig := digits_enc s.toList
   have hmaps : s1.toList.map dig = s2.toList.map dig := hdigits.trans (hmap s2) ▸ (hmap s1).symm
   have h_list : s1.toList = s2.toList := List.map_injective_iff.mpr dig_inj hmaps
-  exact String.ext h_list -- abuse of definitional equality
+  exact String.toList_injective h_list
 
 /--
 Get the next Nat.Primes after n.
@@ -97,7 +95,7 @@ theorem nth_prime_strictmono : StrictMono nth_prime_nat := by
     intro k p
     induction k generalizing p with
     | zero =>
-        simpa [nth_prime] using next_prime_gt (p + 1)
+        simpa only [nth_prime.go] using Nat.lt_of_succ_le (next_prime_gt (p + 1))
     | succ k ih =>
         rw (occs:=[2]) [nth_prime.go]
         rw [nth_prime.go]

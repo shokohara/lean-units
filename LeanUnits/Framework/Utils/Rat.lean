@@ -1,6 +1,6 @@
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 class RatCastClass (α) [RatCast α] [Field α] where
   zero_cast : (0 : ℚ) = (0 : α)
