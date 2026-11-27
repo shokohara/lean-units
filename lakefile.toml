@@ -8,6 +8,9 @@ pp.unicode.fun = true                 # pretty-prints `fun a ↦ b`
 autoImplicit = false
 relaxedAutoImplicit = false
 linter.extra.dupNamespace = true
+linter.extra.unreachableTactic = true
+linter.extra.unnecessarySeqFocus = true
+linter.extra.unusedDecidableInType = true
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
 

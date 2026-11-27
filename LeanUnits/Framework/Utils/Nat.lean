@@ -51,6 +51,8 @@ Alternative definition of `Nat.find` using tail recursion.
 def find : ℕ :=
   (findX H).1
 
+-- The statement uses the caller's `DecidablePred` instance to compute `find H`.
+set_option linter.extra.unusedDecidableInType false in
 theorem find_spec : p (find H) :=
   (findX H).2.left
 
